@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="好學堂課程預約系統" />
+    <title>好學堂 | 課程預約</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="好學堂首頁">
+        <span class="brand-mark">好</span>
+        <span>好學堂</span>
+      </a>
+      <nav aria-label="主要選單">
+        <a href="#courses">探索課程</a>
+        <button class="nav-bookings" id="openBookings" type="button">
+          我的預約 <span id="bookingCount">0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">每週都有新課程</p>
+          <h1>為生活安排一段<br /><em>好好學習</em>的時間</h1>
+          <p class="hero-text">從專業技能到生活興趣，找到適合你的課程，幾個步驟就能完成預約。</p>
+          <a class="primary-button" href="#courses">開始探索課程</a>
+        </div>
+        <div class="hero-card" aria-label="本週精選課程">
+          <p>本週精選</p>
+          <div class="hero-card-art" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <h2>手沖咖啡入門</h2>
+          <p>從風味認識到沖煮實作，找到屬於你的完美比例。</p>
+          <div class="hero-meta"><span>90 分鐘</span><span>初學友善</span></div>
+        </div>
+      </section>
+
+      <section class="trust-bar" aria-label="服務特色">
+        <div><strong>6+</strong><span>精選課程</span></div>
+        <div><strong>4.9</strong><span>學員平均評分</span></div>
+        <div><strong>即時</strong><span>查看剩餘名額</span></div>
+        <div><strong>免費</strong><span>課前取消預約</span></div>
+      </section>
+
+      <section class="courses-section" id="courses">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">COURSES</p>
+            <h2>找到你的下一堂課</h2>
+          </div>
+          <label class="search-box">
+            <span class="sr-only">搜尋課程</span>
+            <input id="searchInput" type="search" placeholder="搜尋課程或講師" />
+          </label>
+        </div>
+
+        <div class="filter-row" id="categoryFilters" aria-label="課程分類"></div>
+        <p class="result-status" id="resultStatus" aria-live="polite"></p>
+        <div class="course-grid" id="courseGrid"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <h3>沒有符合的課程</h3>
+          <p>換個關鍵字或分類再找找看。</p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark">好</span><span>好學堂</span></a>
+      <p>讓每一次預約，都成為值得期待的開始。</p>
+      <p class="copyright">&copy; <span id="currentYear"></span> 好學堂</p>
+    </footer>
+
+    <dialog class="modal" id="bookingModal">
+      <div class="modal-panel">
+        <button class="close-button" data-close="bookingModal" type="button" aria-label="關閉">&times;</button>
+        <p class="eyebrow">BOOK A CLASS</p>
+        <h2>預約課程</h2>
+        <div class="selected-course" id="selectedCourse"></div>
+        <form id="bookingForm">
+          <input id="courseId" name="courseId" type="hidden" />
+          <label>選擇場次<select id="sessionSelect" name="session" required></select></label>
+          <div class="form-row">
+            <label>姓名<input name="name" autocomplete="name" required maxlength="30" placeholder="請輸入姓名" /></label>
+            <label>電話<input name="phone" type="tel" autocomplete="tel" required pattern="[0-9+() -]{8,20}" placeholder="0912-345-678" /></label>
+          </div>
+          <label>電子信箱<input name="email" type="email" autocomplete="email" required placeholder="hello@example.com" /></label>
+          <label>備註（選填）<textarea name="note" rows="3" maxlength="200" placeholder="有任何需要讓講師知道的事嗎？"></textarea></label>
+          <button class="primary-button submit-button" type="submit">確認預約</button>
+        </form>
+      </div>
+    </dialog>
+
+    <dialog class="modal" id="bookingsModal">
+      <div class="modal-panel bookings-panel">
+        <button class="close-button" data-close="bookingsModal" type="button" aria-label="關閉">&times;</button>
+        <p class="eyebrow">MY BOOKINGS</p>
+        <h2>我的預約</h2>
+        <div id="bookingsList"></div>
+      </div>
+    </dialog>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
